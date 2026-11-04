@@ -4,7 +4,7 @@
 #include "Drivers/Include/Audio/OpenAL/Source.h"
 #include "Drivers/Include/Audio/OpenAL/Listener.h"
 #include "Drivers/Include/Audio/OpenAL/Device.h"
-#include "Dependences/Include/al/al.h"
+#include "Dependencies/Include/al/al.h"
 
 #include <vector>
 #include <memory>

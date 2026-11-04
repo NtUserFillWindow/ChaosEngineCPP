@@ -1,6 +1,6 @@
 #pragma once
 
-#include "Dependences/Include/al/alc.h"
+#include "Dependencies/Include/al/alc.h"
 
 #include <vector>
 

@@ -72,4 +72,28 @@ namespace chaos::audio::openal {
     }
 
 
+    ALint Buffer::frequency() const
+    {
+        return getInteger(AL_FREQUENCY);
+    }
+
+
+    ALint Buffer::bits() const
+    {
+        return getInteger(AL_BITS);
+    }
+
+
+    ALint Buffer::channels() const
+    {
+        return getInteger(AL_CHANNELS);
+    }
+
+
+    ALint Buffer::size() const
+    {
+        return getInteger(AL_SIZE);
+    }
+
+
 }

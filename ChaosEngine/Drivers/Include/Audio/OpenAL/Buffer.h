@@ -1,8 +1,6 @@
 #pragma once
 
-#include "Dependences/Include/al/al.h"
-
-#include <memory>
+#include "Dependencies/Include/al/al.h"
 
 namespace chaos::audio::openal {
     class Context;
@@ -34,6 +32,13 @@ namespace chaos::audio::openal {
          * @return 缓冲区句柄，未生成时为 `0`。
          */
         ALuint handle() const;
+
+        /**
+         * @brief 读取缓冲区整型属性。
+         * @param param 属性名。
+         * @return 属性值，失败返回 `0`。
+         */
+        ALint getInteger(ALenum param) const;
 
         friend class Context;
         friend class Source;
@@ -82,11 +87,28 @@ namespace chaos::audio::openal {
         bool setData(ALenum format, const void* data, ALsizei size, ALsizei frequency);
 
         /**
-         * @brief 读取缓冲区整型属性。
-         * @param param 属性名（`AL_FREQUENCY`、`AL_BITS`、`AL_CHANNELS`、`AL_SIZE`）。
-         * @return 属性值，失败返回 `0`。
+         * @brief 获取采样率。
+         * @return 采样率（Hz），失败返回 `0`。
          */
-        ALint getInteger(ALenum param) const;
+        ALint frequency() const;
+
+        /**
+         * @brief 获取位深。
+         * @return 位深，失败返回 `0`。
+         */
+        ALint bits() const;
+
+        /**
+         * @brief 获取声道数。
+         * @return 声道数，失败返回 `0`。
+         */
+        ALint channels() const;
+
+        /**
+         * @brief 获取数据字节数。
+         * @return 字节数，失败返回 `0`。
+         */
+        ALint size() const;
     };
 
 }

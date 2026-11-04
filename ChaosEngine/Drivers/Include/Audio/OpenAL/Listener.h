@@ -1,6 +1,6 @@
 #pragma once
 
-#include "Dependences/Include/al/al.h"
+#include "Dependencies/Include/al/al.h"
 
 #include <memory>
 

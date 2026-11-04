@@ -9,12 +9,15 @@ set(CMAKE_CXX_STANDARD_REQUIRED true)
 
 ###### ChaosEngine ######
 
+# options
+set(PLATFORM "Win64")
+
 # target information
 add_library(ChaosEngine STATIC)
 set_target_properties(ChaosEngine PROPERTIES OUTPUT_NAME ${PROJECT_NAME})
 
 # link directories
-link_directories(ChaosEngine/Dependences/Lib)
+link_directories(ChaosEngine/Dependencies/Lib/${PLATFORM})
 
 # include directories
 target_include_directories(ChaosEngine
@@ -51,6 +54,13 @@ target_sources(ChaosEngine PRIVATE
 )
 target_link_libraries(ChaosEngine PRIVATE
     OpenAL32.lib
+)
+
+# Sndfile
+target_sources(ChaosEngine PRIVATE
+    ChaosEngine/Drivers/Source/Audio/Sndfile/SoundFile.cpp
+)
+target_link_libraries(ChaosEngine PRIVATE
     sndfile.lib
 )
 
