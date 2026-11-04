@@ -43,15 +43,12 @@ namespace chaos::core {
                 std::uint32_t index = _slots.size() - 1;
                 return Handle<T>(index, slot.generation);
             }
-            else
-            {
-                std::uint32_t& index = _free.back();
-                _free.pop_back();
-                Slot& slot = _slots.at(index);
-                slot.value = std::move(value);
-                return Handle<T>(index, slot.generation);
-            }
-            return Handle<T>(INVALID_INDEX, 0);
+
+            std::uint32_t& index = _free.back();
+            Slot& slot = _slots.at(index);
+            _free.pop_back();
+            slot.value = std::move(value);
+            return Handle<T>(index, slot.generation);
         }
 
 
@@ -82,6 +79,8 @@ namespace chaos::core {
             if (handle.isValid() && handle.index < _slots.size())
             {
                 Slot& slot = _slots.at(handle.index);
+                if (handle.generation != slot.generation) return nullptr;
+
                 std::unique_ptr<T>& value = slot.value;
                 return value.get();
             }
